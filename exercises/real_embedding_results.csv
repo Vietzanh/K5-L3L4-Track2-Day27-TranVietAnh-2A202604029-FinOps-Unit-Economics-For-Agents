@@ -1,0 +1,17 @@
+same_answer,sim_trigram,sim_gemini,cached,incoming
+False,0.8919,0.8733,Đơn hàng #48213 của tôi đang ở đâu?,Đơn hàng #48291 của tôi đang ở đâu?
+False,0.9072,0.9102,Hoàn tiền cho đơn #77120 đã xong chưa?,Hoàn tiền cho đơn #77102 đã xong chưa?
+False,0.9149,0.9215,Đổi địa chỉ giao cho đơn #30015 được không?,Đổi địa chỉ giao cho đơn #30051 được không?
+False,0.9048,0.9426,"Đơn #91234 bị giao thiếu 1 món, xử lý sao?","Đơn #91243 bị giao thiếu 1 món, xử lý sao?"
+False,0.8261,0.9500,Hủy đơn #55501 giúp tôi,Hủy đơn #55510 giúp tôi
+False,0.9091,0.9176,Số điện thoại 0903123456 đã đặt đơn nào?,Số điện thoại 0903123465 đã đặt đơn nào?
+False,0.9003,0.8895,Phí ship cho đơn #12890 là bao nhiêu?,Phí ship cho đơn #12809 là bao nhiêu?
+False,0.9302,0.8595,Mã giảm giá SALE50 còn dùng được không?,Mã giảm giá SALE20 còn dùng được không?
+True,0.5090,0.9296,Chính sách đổi trả hàng lỗi như thế nào?,Hàng bị lỗi thì đổi trả ra sao?
+True,0.9243,0.9955,Shop có giao hàng vào chủ nhật không?,Shop có giao hàng chủ nhật không?
+True,0.8316,0.9782,Bao lâu thì nhận được hoàn tiền?,Hoàn tiền mất bao lâu thì nhận được?
+True,0.7278,0.9461,Tôi muốn đổi mật khẩu tài khoản,Làm sao để đổi mật khẩu tài khoản?
+True,0.7956,0.9499,Có hỗ trợ trả góp không?,Shop có hỗ trợ trả góp không vậy?
+True,0.7674,0.9759,Phí ship nội thành là bao nhiêu?,Phí ship nội thành bao nhiêu vậy shop?
+True,0.8212,0.9696,Giờ làm việc của tổng đài là mấy giờ?,Tổng đài làm việc từ mấy giờ?
+True,0.5971,0.9626,Đơn hàng giao trong bao lâu?,Bao lâu thì đơn hàng được giao?

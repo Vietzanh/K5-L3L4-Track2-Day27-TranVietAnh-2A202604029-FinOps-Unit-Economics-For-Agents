@@ -64,8 +64,27 @@ def evaluate_cascade(tickets: list[Ticket], threshold: float, human_cost_usd: fl
     - Ticket không được giải quyết đúng: cộng human_cost_usd vào total_cost.
     - cost_per_resolved = total_cost / số ticket resolved (0 resolved -> inf).
     """
-    # TODO 1
-    raise NotImplementedError("TODO 1: evaluate_cascade")
+    total_cost, resolved, escalated = 0.0, 0, 0
+    for t in tickets:
+        total_cost += call_cost(SMALL, t.in_tokens, t.out_tokens)
+        if t.small_confidence >= threshold:
+            correct = t.small_correct
+        else:
+            escalated += 1
+            total_cost += call_cost(LARGE, t.in_tokens, t.out_tokens)
+            correct = t.large_correct
+        if correct:
+            resolved += 1
+        else:
+            total_cost += human_cost_usd
+    n = len(tickets)
+    return {
+        "threshold": threshold,
+        "resolution_rate": resolved / n if n else 0.0,
+        "escalation_rate": escalated / n if n else 0.0,
+        "total_cost": total_cost,
+        "cost_per_resolved": total_cost / resolved if resolved else float("inf"),
+    }
 
 
 def large_only(tickets: list[Ticket], human_cost_usd: float = 0.0) -> dict:
@@ -73,14 +92,26 @@ def large_only(tickets: list[Ticket], human_cost_usd: float = 0.0) -> dict:
 
     Trả về dict cùng key như evaluate_cascade, với threshold=None, escalation_rate=1.0.
     """
-    # TODO 2
-    raise NotImplementedError("TODO 2: large_only")
+    total_cost, resolved = 0.0, 0
+    for t in tickets:
+        total_cost += call_cost(LARGE, t.in_tokens, t.out_tokens)
+        if t.large_correct:
+            resolved += 1
+        else:
+            total_cost += human_cost_usd
+    n = len(tickets)
+    return {
+        "threshold": None,
+        "resolution_rate": resolved / n if n else 0.0,
+        "escalation_rate": 1.0,
+        "total_cost": total_cost,
+        "cost_per_resolved": total_cost / resolved if resolved else float("inf"),
+    }
 
 
 def sweep(tickets: list[Ticket], thresholds: list[float], human_cost_usd: float = 0.0) -> list[dict]:
     """Gọi evaluate_cascade cho từng ngưỡng, giữ nguyên thứ tự."""
-    # TODO 3
-    raise NotImplementedError("TODO 3: sweep")
+    return [evaluate_cascade(tickets, th, human_cost_usd) for th in thresholds]
 
 
 def pareto_frontier(results: list[dict]) -> list[dict]:
@@ -90,8 +121,13 @@ def pareto_frontier(results: list[dict]) -> list[dict]:
     và tốt hơn hẳn ở ít nhất một tiêu chí.
     Trả về danh sách sắp xếp theo cost_per_resolved tăng dần.
     """
-    # TODO 4
-    raise NotImplementedError("TODO 4: pareto_frontier")
+    def dominates(a, b):
+        no_worse = a["cost_per_resolved"] <= b["cost_per_resolved"] and a["resolution_rate"] >= b["resolution_rate"]
+        better = a["cost_per_resolved"] < b["cost_per_resolved"] or a["resolution_rate"] > b["resolution_rate"]
+        return no_worse and better
+
+    frontier = [r for r in results if not any(dominates(o, r) for o in results if o is not r)]
+    return sorted(frontier, key=lambda r: (r["cost_per_resolved"], -r["resolution_rate"]))
 
 
 def choose_threshold(results: list[dict], min_resolution: float) -> dict | None:
@@ -99,8 +135,10 @@ def choose_threshold(results: list[dict], min_resolution: float) -> dict | None:
     resolution_rate >= min_resolution (eval gate). Hoà thì lấy resolution cao hơn.
     Không có kết quả nào qua gate -> None.
     """
-    # TODO 5
-    raise NotImplementedError("TODO 5: choose_threshold")
+    passing = [r for r in results if r["resolution_rate"] >= min_resolution]
+    if not passing:
+        return None
+    return min(passing, key=lambda r: (r["cost_per_resolved"], -r["resolution_rate"]))
 
 
 def write_csv(results: list[dict], path: str) -> None:

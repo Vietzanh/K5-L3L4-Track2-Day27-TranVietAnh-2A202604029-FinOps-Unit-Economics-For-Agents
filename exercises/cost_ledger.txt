@@ -1,0 +1,3 @@
+Request RAG (Sonnet 5.5, không cache): $0.0214
+A · Sonnet: $0.0100/call, $0.1652/resolved ticket
+B · Haiku : $0.0005/call, $0.6486/resolved ticket

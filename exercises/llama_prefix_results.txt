@@ -1,0 +1,26 @@
+prefix ổn định trước  # 1 A1  cache_n=    0  prefill= 8299  TTFT= 35921.9 ms  miss
+prefix ổn định trước  # 2 B2  cache_n= 8088  prefill=  211  TTFT=  1593.4 ms  HIT
+prefix ổn định trước  # 3 C3  cache_n= 8088  prefill=  211  TTFT=  1570.6 ms  HIT
+prefix ổn định trước  # 4 A1  cache_n= 8088  prefill=  211  TTFT=  1563.3 ms  HIT
+prefix ổn định trước  # 5 B2  cache_n= 8088  prefill=  211  TTFT=  1561.8 ms  HIT
+prefix ổn định trước  # 6 D4  cache_n= 8088  prefill=  211  TTFT=  1580.3 ms  HIT
+prefix ổn định trước  # 7 E5  cache_n= 8088  prefill=  211  TTFT=  1545.6 ms  HIT
+prefix ổn định trước  # 8 F6  cache_n= 8088  prefill=  211  TTFT=  1550.2 ms  HIT
+prefix ổn định trước  # 9 G7  cache_n= 8088  prefill=  211  TTFT=  1553.3 ms  HIT
+prefix ổn định trước  #10 H8  cache_n= 8088  prefill=  211  TTFT=  1569.2 ms  HIT
+order ID lên đầu      # 1 A1  cache_n=    0  prefill= 8299  TTFT= 34898.5 ms  miss
+order ID lên đầu      # 2 B2  cache_n=   10  prefill= 8289  TTFT= 34513.6 ms  miss
+order ID lên đầu      # 3 C3  cache_n=   10  prefill= 8289  TTFT= 34169.4 ms  miss
+order ID lên đầu      # 4 A1  cache_n= 8298  prefill=    1  TTFT=   127.2 ms  HIT
+order ID lên đầu      # 5 B2  cache_n= 8298  prefill=    1  TTFT=    95.8 ms  HIT
+order ID lên đầu      # 6 D4  cache_n=   10  prefill= 8289  TTFT= 35065.1 ms  miss
+order ID lên đầu      # 7 E5  cache_n=   10  prefill= 8289  TTFT= 37116.7 ms  miss
+order ID lên đầu      # 8 F6  cache_n=   10  prefill= 8289  TTFT= 36423.4 ms  miss
+order ID lên đầu      # 9 G7  cache_n=   10  prefill= 8289  TTFT= 36402.9 ms  miss
+order ID lên đầu      #10 H8  cache_n=   10  prefill= 8289  TTFT= 36716.7 ms  miss
+
+layout                | hit/miss | cache reuse | TTFT median | TTFT hit | TTFT miss
+prefix ổn định trước  |  9 / 1   |      87.7% |     1566 ms |  1563 ms |  35922 ms
+order ID lên đầu      |  2 / 8   |      20.1% |    34982 ms |   112 ms |  35734 ms
+
+Đã ghi llama_prefix_results.csv

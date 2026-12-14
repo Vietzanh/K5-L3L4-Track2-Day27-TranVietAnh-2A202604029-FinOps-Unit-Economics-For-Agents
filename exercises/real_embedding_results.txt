@@ -1,0 +1,20 @@
+
+== Embedding offline (character trigram)
+near-miss  : min 0.826  mean 0.898  max 0.930
+paraphrase : min 0.509  mean 0.747  max 0.924
+ngưỡng | hits | true | false | false-hit rate | với entity guard
+  0.80 |   11 |    3 |     8 |            73% | 3 hits (3 true), 0 false
+  0.85 |    8 |    1 |     7 |            88% | 1 hits (1 true), 0 false
+  0.90 |    7 |    1 |     6 |            86% | 1 hits (1 true), 0 false
+  0.95 |    0 |    0 |     0 |             0% | 0 hits (0 true), 0 false
+
+== Embedding thật (gemini-embedding-001)
+near-miss  : min 0.860  mean 0.908  max 0.950
+paraphrase : min 0.930  mean 0.963  max 0.996
+ngưỡng | hits | true | false | false-hit rate | với entity guard
+  0.80 |   16 |    8 |     8 |            50% | 8 hits (8 true), 0 false
+  0.85 |   16 |    8 |     8 |            50% | 8 hits (8 true), 0 false
+  0.90 |   13 |    8 |     5 |            38% | 8 hits (8 true), 0 false
+  0.95 |    5 |    5 |     0 |             0% | 5 hits (5 true), 0 false
+
+Đã ghi D:\AI20K\K5-L3L4-Track2-Day27-TranVietAnh-2A202604029-FinOps-Unit-Economics-For-Agents\exercises\real_embedding_results.csv
