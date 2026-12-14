@@ -46,7 +46,7 @@ Cache write: 1.25× giá input (TTL 5 phút) hoặc 2× (TTL 1 giờ). Batch API
 |---|---|
 | Cost ledger per resolved ticket (bài 1) | `cost_ledger.txt` |
 | Showback report Markdown (bài 2) | `showback.md` |
-| Router Pareto (bài 3) | `pareto.csv` |
+| Router Pareto (bài 3) | `pareto.csv`, biểu đồ `pareto.png` |
 | Script pass/fail cho 4 lần cắt (bài 7) | `gate_results.txt` |
 | Thí nghiệm prefix trên llama.cpp (câu 4.4) | `llama_prefix_results.csv`, `llama_prefix_results.txt` |
 | Semantic-cache trap với embedding Gemini (câu 5.4) | `real_embedding_results.csv`, `real_embedding_results.txt` |
@@ -109,6 +109,8 @@ Haiku rẻ hơn **20×** per call nhưng đắt hơn **3.9×** per resolved tick
 - `choose_threshold`: trong các điểm qua gate, chọn `cost_per_resolved` nhỏ nhất. Hoà thì chọn resolution cao hơn.
 
 **Kết quả:** baseline Sonnet đạt 98.3% resolution với $0.00819/resolved. Ngưỡng được chọn là **0.6**: 90.5% resolution, escalate 17.4%, **$0.00199/resolved**, tiết kiệm ≈76% cost per resolved. Code mẫu ghi 77.6% vì tính trên total cost thay vì per resolved.
+
+![Router Pareto](exercises/pareto.png)
 
 Hai phát hiện khi phân tích thêm:
 - Ngưỡng ≥ 0.98 làm cascade **đắt hơn** Sonnet-only, vì gần như mọi ticket trả cả hai call.
